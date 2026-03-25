@@ -1,106 +1,94 @@
-import { Mail, Globe, Youtube, Send, MessageCircle, Instagram, Facebook, MapPin } from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, Phone, Send, Youtube } from "lucide-react";
+import { Link } from "react-router-dom";
+import Container from "../common/Container";
+
+const quickLinks = [
+  { label: "Courses", to: "/courses" },
+  { label: "Book a Demo", to: "/contact?intent=demo" },
+  { label: "Talk to Counsellor", to: "/contact" },
+  { label: "About Trice", to: "/about" },
+];
+
+const socials = [
+  { icon: Mail, href: "mailto:tricex.org@zohomail.in", label: "Email" },
+  { icon: Youtube, href: "https://www.youtube.com/@tricex_org", label: "YouTube" },
+  { icon: Send, href: "https://t.me/tricex_org", label: "Telegram" },
+  { icon: Instagram, href: "https://www.instagram.com/j/AbYVpxk5xqUBmPHr/", label: "Instagram" },
+  { icon: Facebook, href: "https://www.facebook.com/tricex.org", label: "Facebook" },
+];
 
 export default function Footer() {
   return (
-    <div className="bg-gray-800 text-white py-6" >
-        <div className="text-center">
-        <p>Follow us on:</p>
-        <div className="flex justify-center gap-4 mt-2 py-4">
-                    <li className="flex items-center gap-3">
-                        
-                        <a
-                            href="mailto:tricex.org@zohomail.in"
-                            className="text-blue-400 hover:underline"
-                        >
-                            <Mail className="text-green-500" size={40} />
-                        </a>
-                    </li>
+    <footer className="bg-slate-950 py-14 text-white">
+      <Container>
+        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.9fr]">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-teal-300">Trice Academy</p>
+            <h2 className="mt-4 max-w-md text-3xl font-semibold tracking-tight">
+              Career-focused coaching built for discipline, clarity, and results.
+            </h2>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300">
+              Trice combines classroom depth, live teaching, recorded support, test analysis, and structured mentoring
+              so students can prepare consistently for competitive exams.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {socials.map((social) => {
+                const IconComponent = social.icon;
 
-                    <li className="flex items-center gap-3">
-                        
-                        <a
-                            href="https://www.youtube.com/@tricex_org"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-blue-400 hover:underline"
-                        >
-                            <Youtube className="text-green-500" size={40} />
-                        </a>
-                    </li>
+                return (
+                  <a
+                    key={social.label}
+                    aria-label={social.label}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/6 text-slate-200 transition hover:border-teal-300 hover:text-teal-300"
+                    href={social.href}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    <IconComponent size={18} />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
 
-                    <li className="flex items-center gap-3">
-                        
-                        <a
-                            href="https://t.me/tricex_org"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-blue-400 hover:underline"
-                        >
-                            <Send className="text-green-500" size={40} />
-                        </a>
-                    </li>
+          <div>
+            <h3 className="text-lg font-semibold">Quick links</h3>
+            <ul className="mt-4 space-y-3 text-sm text-slate-300">
+              {quickLinks.map((link) => (
+                <li key={link.to}>
+                  <Link className="transition hover:text-teal-300" to={link.to}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-                    <li className="flex items-center gap-3">
-                        
-                        <a
-                            href="https://t.me/tricex_org"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-blue-400 hover:underline"
-                        >
-                            <MessageCircle className="text-green-500" size={40} />
-                        </a>
-                    </li>
-
-                    <li className="flex items-center gap-3">
-                        
-                        <a
-                            href="https://www.instagram.com/j/AbYVpxk5xqUBmPHr/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-blue-400 hover:underline"
-                        >
-                            <Instagram className="text-green-500" size={40} />
-                        </a>
-                    </li>
-
-                    <li className="flex items-center gap-3">
-                        
-                        <a
-                            href="https://www.facebook.com/tricex.org"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-blue-400 hover:underline"
-                        >
-                            <Facebook className="text-green-500" size={40} />
-                        </a>
-                    </li>
-                    
-                    <li className="flex items-center gap-3">
-                        
-                        <a
-                            href="https://maps.app.goo.gl/76ZmKQs3urHVKFFn6"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-blue-400 hover:underline"
-                        >
-                            <MapPin className="text-green-500" size={40} />
-                        </a>
-                    </li>
+          <div className="space-y-4 text-sm text-slate-300">
+            <h3 className="text-lg font-semibold text-white">Visit or connect</h3>
+            <p className="inline-flex items-start gap-3">
+              <MapPin className="mt-0.5 shrink-0 text-teal-300" size={18} />
+              <span>#376, 3rd Floor, 15th Main, MC Layout, Vijayanagar, Bengaluru, Karnataka 560040</span>
+            </p>
+            <p className="inline-flex items-center gap-3">
+              <Phone className="shrink-0 text-teal-300" size={18} />
+              <a className="transition hover:text-teal-300" href="tel:+919000000000">
+                +91 90000 00000
+              </a>
+            </p>
+            <p className="inline-flex items-center gap-3">
+              <Mail className="shrink-0 text-teal-300" size={18} />
+              <a className="transition hover:text-teal-300" href="mailto:tricex.org@zohomail.in">
+                tricex.org@zohomail.in
+              </a>
+            </p>
+          </div>
         </div>
-      </div>
-      <div className="mt-5 flex grid-cols-2 gap-4 justify-center">
-      <div className="max-w-7xl mx-auto text-center">
-        <p>&copy; {new Date().getFullYear()} Trice Academy. All rights reserved.</p>
-        <p>Designed and Developed by Trice Academy Team.</p>
-      </div>
-      <div className="max-w-7xl mx-auto text-center">
-        <p>Address: #376, 3rd floor, 15th main, MC Layout</p>
-        <p>Vijaynagar, Bengaluru, Karnataka, India.</p>
-        <p>Pin: 560040</p>
-      </div>
 
-    </div>
-    </div>
+        <div className="mt-10 border-t border-white/10 pt-6 text-sm text-slate-400">
+          <p>&copy; {new Date().getFullYear()} Trice Academy. All rights reserved.</p>
+        </div>
+      </Container>
+    </footer>
   );
 }
