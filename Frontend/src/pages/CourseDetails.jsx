@@ -94,7 +94,7 @@ export default function CourseDetails() {
               <Button className="w-full justify-center" to="/contact?intent=demo">
                 Book Free Demo
               </Button>
-              <Button className="w-full justify-center" to="/contact" variant="secondary">
+              <Button className="w-full justify-center" to="/contact">
                 Talk To Counsellor
               </Button>
             </div>

@@ -70,10 +70,10 @@ export default function Footer() {
               <MapPin className="mt-0.5 shrink-0 text-teal-300" size={18} />
               <span>#376, 3rd Floor, 15th Main, MC Layout, Vijayanagar, Bengaluru, Karnataka 560040</span>
             </p>
-            <p className="inline-flex items-center gap-3">
+            <p className="inline-flex items-center gap-3 mr-2">
               <Phone className="shrink-0 text-teal-300" size={18} />
-              <a className="transition hover:text-teal-300" href="tel:+919000000000">
-                +91 90000 00000
+              <a className="transition hover:text-teal-300" href="tel:+919743454140">
+                +91 97434 54140
               </a>
             </p>
             <p className="inline-flex items-center gap-3">

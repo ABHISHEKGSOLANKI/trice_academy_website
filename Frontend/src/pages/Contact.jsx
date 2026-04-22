@@ -130,8 +130,8 @@ export default function Contact() {
             </div>
             <div className="inline-flex items-center gap-3">
               <Phone className="text-teal-300" size={18} />
-              <a className="text-sm text-slate-300 hover:text-teal-300" href="tel:+919000000000">
-                +91 90000 00000
+              <a className="text-sm text-slate-300 hover:text-teal-300" href="tel:+919743454140">
+                +91 97434 54140
               </a>
             </div>
             <div className="inline-flex items-center gap-3">

@@ -24,7 +24,7 @@ export default function CTA() {
                 Book Free Demo
                 <ArrowRight size={16} />
               </Button>
-              <Button className="justify-center gap-2" to="/contact" variant="secondary">
+              <Button className="justify-center gap-2" to="/contact">
                 <PhoneCall size={16} />
                 Talk To Counsellor
               </Button>
