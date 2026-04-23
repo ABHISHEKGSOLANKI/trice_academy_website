@@ -9,7 +9,7 @@ import NotFound from "./pages/NotFound";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/triceacademy/">
       <Routes>
         <Route element={<SiteLayout />}>
           <Route path="/" element={<Home />} />
